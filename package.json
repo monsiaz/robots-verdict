@@ -1,0 +1,45 @@
+{
+  "name": "robots-verdict",
+  "version": "0.1.0",
+  "description": "Which robots.txt rule applies to a URL for a bot, and the line that proves it: RFC 9309 plus the differences each engine documents.",
+  "keywords": [
+    "robots.txt",
+    "rfc9309",
+    "crawler",
+    "seo",
+    "ai-crawlers",
+    "parser"
+  ],
+  "license": "MIT",
+  "author": "Simon Azoulay (https://azcode.tech)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monsiaz/robots-verdict.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/*.test.ts\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  }
+}

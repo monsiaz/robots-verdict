@@ -1,0 +1,452 @@
+{
+  "read": "2026-12-25",
+  "vendors": {
+    "openai": {
+      "name": "OpenAI",
+      "source": {
+        "label": "OpenAI, Overview of OpenAI crawlers",
+        "url": "https://developers.openai.com/api/docs/bots"
+      }
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "source": {
+        "label": "Anthropic, Does Anthropic crawl data from the web",
+        "url": "https://support.claude.com/en/articles/8896518"
+      }
+    },
+    "google": {
+      "name": "Google",
+      "source": {
+        "label": "Google, Common crawlers",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+      }
+    },
+    "googleUser": {
+      "name": "Google",
+      "source": {
+        "label": "Google, User-triggered fetchers",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+      }
+    },
+    "googleExtended": {
+      "name": "Google",
+      "source": {
+        "label": "Google, Google-Extended",
+        "url": "https://developers.google.com/crawling/docs/google-extended"
+      }
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "source": {
+        "label": "Perplexity, Perplexity crawlers",
+        "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+      }
+    },
+    "microsoft": {
+      "name": "Microsoft",
+      "source": {
+        "label": "Bing Webmaster Tools, Which crawlers does Bing use",
+        "url": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+      }
+    },
+    "apple": {
+      "name": "Apple",
+      "source": {
+        "label": "Apple, About Applebot",
+        "url": "https://support.apple.com/en-us/119829"
+      }
+    },
+    "meta": {
+      "name": "Meta",
+      "source": {
+        "label": "Meta, Web crawlers",
+        "url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+      }
+    },
+    "amazon": {
+      "name": "Amazon",
+      "source": {
+        "label": "Amazon, Amazonbot",
+        "url": "https://developer.amazon.com/docs/amazonbot/amazonbot"
+      }
+    },
+    "commoncrawl": {
+      "name": "Common Crawl",
+      "source": {
+        "label": "Common Crawl, CCBot",
+        "url": "https://commoncrawl.org/ccbot"
+      }
+    },
+    "mistral": {
+      "name": "Mistral",
+      "source": {
+        "label": "Mistral, Crawlers and robots.txt",
+        "url": "https://docs.mistral.ai/robots"
+      }
+    },
+    "duckduckgo": {
+      "name": "DuckDuckGo",
+      "source": {
+        "label": "DuckDuckGo, DuckAssistBot",
+        "url": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"
+      }
+    }
+  },
+  "bots": [
+    {
+      "token": "GPTBot",
+      "vendor": "openai",
+      "class": "training",
+      "purpose": "Crawls content that may be used to train OpenAI’s models.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
+      "userAgentState": "published",
+      "ipRanges": "https://openai.com/gptbot.json",
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "OAI-SearchBot",
+      "vendor": "openai",
+      "class": "search",
+      "purpose": "Index of ChatGPT search.",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+      "userAgentState": "published",
+      "ipRanges": "https://openai.com/searchbot.json",
+      "robots": "respected",
+      "javascript": "not-documented",
+      "robotsQuote": "Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links.",
+      "delay": "About 24 hours for search to reflect a robots.txt change."
+    },
+    {
+      "token": "ChatGPT-User",
+      "vendor": "openai",
+      "class": "user",
+      "purpose": "Fetches a page when a ChatGPT user asks for it.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+      "userAgentState": "published",
+      "ipRanges": "https://openai.com/chatgpt-user.json",
+      "robots": "may-ignore",
+      "javascript": "not-documented",
+      "robotsQuote": "Because these actions are initiated by a user, robots.txt rules may not apply."
+    },
+    {
+      "token": "OAI-AdsBot",
+      "vendor": "openai",
+      "class": "other",
+      "purpose": "Checks the landing pages of ads.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot",
+      "userAgentState": "published",
+      "ipRanges": "https://openai.com/adsbot.json",
+      "robots": "not-documented",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "ClaudeBot",
+      "vendor": "anthropic",
+      "class": "training",
+      "purpose": "Collects content that may be used to train Anthropic’s models.",
+      "userAgent": null,
+      "userAgentState": "not-published",
+      "ipRanges": "https://claude.com/crawling/bots.json",
+      "robots": "respected",
+      "javascript": "not-documented",
+      "crawlDelay": true,
+      "robotsQuote": "Anthropic’s Bots respect “do not crawl” signals by honoring industry standard directives in robots.txt."
+    },
+    {
+      "token": "Claude-SearchBot",
+      "vendor": "anthropic",
+      "class": "search",
+      "purpose": "Claude’s search index.",
+      "userAgent": null,
+      "userAgentState": "not-published",
+      "ipRanges": "https://claude.com/crawling/bots.json",
+      "robots": "respected",
+      "javascript": "not-documented",
+      "crawlDelay": true,
+      "robotsQuote": "Disabling Claude-SearchBot on your site prevents our system from indexing your content for search optimization, which may reduce your site's visibility and accuracy in user search results."
+    },
+    {
+      "token": "Claude-User",
+      "vendor": "anthropic",
+      "class": "user",
+      "purpose": "Fetches a page when a Claude user asks a question.",
+      "userAgent": null,
+      "userAgentState": "not-published",
+      "ipRanges": "https://claude.com/crawling/bots.json",
+      "robots": "respected",
+      "javascript": "not-documented",
+      "crawlDelay": true,
+      "robotsQuote": "Disabling Claude-User on your site prevents our system from retrieving your content in response to a user query, which may reduce your site's visibility for user-directed web search."
+    },
+    {
+      "token": "Googlebot",
+      "vendor": "google",
+      "class": "search",
+      "purpose": "Google Search, AI Overviews and AI Mode.",
+      "userAgent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "userAgentState": "published",
+      "ipRanges": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+      "robots": "respected",
+      "javascript": "renders",
+      "extraSources": [
+        {
+          "label": "Google, Verifying requests from Google crawlers",
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+          "read": "2026-12-26"
+        }
+      ],
+      "delay": "Google caches robots.txt for up to 24 hours."
+    },
+    {
+      "token": "Google-Extended",
+      "vendor": "googleExtended",
+      "class": "control",
+      "purpose": "Control token: training of Gemini models and grounding outside Search. No request carries this name.",
+      "userAgent": null,
+      "userAgentState": "none",
+      "ipRanges": null,
+      "robots": "control",
+      "javascript": "no-fetch",
+      "robotsQuote": "Google-Extended doesn't impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search."
+    },
+    {
+      "token": "GoogleOther",
+      "vendor": "google",
+      "class": "other",
+      "purpose": "Google’s generic crawler, research and development.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "Google-CloudVertexBot",
+      "vendor": "google",
+      "class": "other",
+      "purpose": "Crawls requested by site owners for Vertex AI.",
+      "userAgent": null,
+      "userAgentState": "not-published",
+      "ipRanges": null,
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "Google-Agent",
+      "vendor": "googleUser",
+      "class": "user",
+      "purpose": "Fetch triggered by a user of a Google product.",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/W.X.Y.Z Safari/537.36",
+      "userAgentState": "published",
+      "ipRanges": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+      "robots": "may-ignore",
+      "javascript": "not-documented",
+      "robotsQuote": "These fetchers generally ignore robots.txt rules."
+    },
+    {
+      "token": "PerplexityBot",
+      "vendor": "perplexity",
+      "class": "search",
+      "purpose": "Perplexity’s search index.",
+      "userAgent": "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "userAgentState": "published",
+      "ipRanges": "https://www.perplexity.ai/perplexitybot.json",
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "Perplexity-User",
+      "vendor": "perplexity",
+      "class": "user",
+      "purpose": "Fetches a page when a Perplexity user asks for it.",
+      "userAgent": "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+      "userAgentState": "published",
+      "ipRanges": "https://www.perplexity.ai/perplexity-user.json",
+      "robots": "may-ignore",
+      "javascript": "not-documented",
+      "robotsQuote": "This fetcher generally ignores robots.txt rules."
+    },
+    {
+      "token": "bingbot",
+      "vendor": "microsoft",
+      "class": "search",
+      "purpose": "Bing index. No separate Copilot crawler is listed.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/W.X.Y.Z Safari/537.36",
+      "userAgentState": "published",
+      "ipRanges": "https://www.bing.com/toolbox/bingbot.json",
+      "robots": "respected",
+      "javascript": "renders",
+      "crawlDelay": true,
+      "robotsQuote": "On finding a specific set of instructions for itself, Bingbot will ignore the directives listed in the generic section, so you need to repeat all the general directives in addition to the specific directives you created",
+      "extraSources": [
+        {
+          "label": "Bing Webmaster Tools, How to create a robots.txt file",
+          "url": "https://www.bing.com/webmasters/help/how-to-create-a-robots-txt-file-cb7c31ec",
+          "read": "2026-12-26"
+        }
+      ],
+      "javascriptQuote": "We regularly update our web page rendering engine to the most recent stable version of Microsoft Edge."
+    },
+    {
+      "token": "Applebot",
+      "vendor": "apple",
+      "class": "search",
+      "purpose": "Siri, Spotlight and Safari. The data may also be used to train Apple’s models.",
+      "userAgent": "Mozilla/5.0 (Device; OS_version) AppleWebKit/WebKit_version (KHTML, like Gecko)Version/Safari_version [Mobile/Mobile_version] Safari/WebKit_version (Applebot/Applebot_version; +http://www.apple.com/go/applebot)",
+      "userAgentState": "published",
+      "ipRanges": "https://search.developer.apple.com/applebot.json",
+      "robots": "respected",
+      "javascript": "renders",
+      "crawlDelay": false,
+      "fallback": "Googlebot",
+      "robotsQuote": "If robots instructions don't mention Applebot but mention Googlebot, the Apple robot will follow Googlebot instructions.",
+      "javascriptQuote": "Applebot may render the content of your website within a browser."
+    },
+    {
+      "token": "Applebot-Extended",
+      "vendor": "apple",
+      "class": "control",
+      "purpose": "Control token: training of Apple’s models. No request carries this name.",
+      "userAgent": null,
+      "userAgentState": "none",
+      "ipRanges": null,
+      "robots": "control",
+      "javascript": "no-fetch"
+    },
+    {
+      "token": "meta-externalagent",
+      "vendor": "meta",
+      "class": "training",
+      "purpose": "Training and indexing for Meta.",
+      "userAgent": "meta-externalagent/1.1",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "meta-webindexer",
+      "vendor": "meta",
+      "class": "search",
+      "purpose": "Meta AI’s search.",
+      "userAgent": "meta-webindexer/1.1",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "respected",
+      "javascript": "not-documented",
+      "robotsQuote": "Allowing Meta-WebIndexer in your robots.txt file helps us cite and link to your content in Meta’s AI products."
+    },
+    {
+      "token": "meta-externalfetcher",
+      "vendor": "meta",
+      "class": "user",
+      "purpose": "Fetch requested by a Meta AI user.",
+      "userAgent": "meta-externalfetcher/1.1",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "may-ignore",
+      "javascript": "not-documented",
+      "robotsQuote": "Accordingly, this crawler may bypass robots.txt rules."
+    },
+    {
+      "token": "Amazonbot",
+      "vendor": "amazon",
+      "class": "training",
+      "purpose": "Amazon’s crawler. Pages may be used to train its models.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1) Chrome/W.X.Y.Z Safari/537.36",
+      "userAgentState": "published",
+      "ipRanges": "https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json",
+      "robots": "respected",
+      "javascript": "not-documented",
+      "crawlDelay": false,
+      "robotsQuote": "This helps us provide more accurate information to customers and may be used to train Amazon AI models.",
+      "delay": "About 24 hours for a change to be reflected."
+    },
+    {
+      "token": "Amzn-SearchBot",
+      "vendor": "amazon",
+      "class": "search",
+      "purpose": "Alexa search.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-SearchBot/0.1) Chrome/W.X.Y.Z Safari/537.36",
+      "userAgentState": "published",
+      "ipRanges": "https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json",
+      "robots": "respected",
+      "javascript": "not-documented",
+      "crawlDelay": false,
+      "fallback": "search",
+      "robotsQuote": "If robots.txt files don't mention Amzn-SearchBot but allow other search bots, Amzn-SearchBot will crawl in accordance with the robots.txt directives given to other search bots.",
+      "delay": "About 24 hours for a change to be reflected."
+    },
+    {
+      "token": "Amzn-User",
+      "vendor": "amazon",
+      "class": "user",
+      "purpose": "Fetch requested by an Alexa user.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-User/0.1) Chrome/W.X.Y.Z Safari/537.36",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "may-ignore",
+      "javascript": "not-documented",
+      "robotsQuote": "Because actions taken by Amzn-User can be initiated by a user, it may not follow all robots.txt directives."
+    },
+    {
+      "token": "CCBot",
+      "vendor": "commoncrawl",
+      "class": "training",
+      "purpose": "Open web archive, used by many model trainers.",
+      "userAgent": "CCBot/2.0 (https://commoncrawl.org/faq/)",
+      "userAgentState": "published",
+      "ipRanges": "https://index.commoncrawl.org/ccbot.json",
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "MistralAI-User",
+      "vendor": "mistral",
+      "class": "user",
+      "purpose": "Fetches a page when a Mistral user asks for it.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "MistralAI-Index",
+      "vendor": "mistral",
+      "class": "search",
+      "purpose": "Mistral’s search index.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "MistralAI-Training",
+      "vendor": "mistral",
+      "class": "training",
+      "purpose": "Crawls content to train Mistral’s models.",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Training/1.0; +https://docs.mistral.ai/robots)",
+      "userAgentState": "published",
+      "ipRanges": null,
+      "robots": "respected",
+      "javascript": "not-documented"
+    },
+    {
+      "token": "DuckAssistBot",
+      "vendor": "duckduckgo",
+      "class": "user",
+      "purpose": "Real-time fetch for DuckAssist answers. No training.",
+      "userAgent": "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)",
+      "userAgentState": "published",
+      "ipRanges": "https://duckduckgo.com/duckassistbot.json",
+      "robots": "respected",
+      "javascript": "not-documented",
+      "robotsQuote": "Once you’ve updated the file to disallow the DuckAssistBot user agent, the change will take effect after 72 hours and DuckAssistBot will stop crawling your site.",
+      "delay": "72 hours for a disallow to take effect."
+    }
+  ]
+}

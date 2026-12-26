@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  built-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: The compiled package gives the verdict of the README
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            import { agentFor, analyse, parseRobots, verdictSentence } from './lib/index.js';
+            const robots = parseRobots(readFileSync('examples/robots.txt', 'utf8'));
+            console.log(verdictSentence(analyse(robots, ['/tmp/export.csv'], [agentFor('Applebot')])[0][0]));
+          " > verdict.txt
+          cat verdict.txt
+          grep -q '^Applebot may not fetch /tmp/export.csv: line 15, Disallow: /tmp/ (5 octets)' verdict.txt
